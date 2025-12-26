@@ -1,0 +1,96 @@
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stay Strong, Alifah Nuraini</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="overlay-start" onclick="startEverything()">
+        <div class="start-box">
+            <h1>Untuk Alifah Nuraini</h1>
+            <p>Sejenak, dengarkan pesan ini...</p>
+            <button class="btn-start">BUKA PESAN 🕊️</button>
+        </div>
+    </div>
+
+    <div id="yt-player"></div>
+
+    <audio id="clickSound" preload="auto">
+        <source src="https://www.soundjay.com/magic/sounds/magic-chime-01.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="bg-slider">
+        <div class="bg-item active" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1350');"></div>
+        <div class="bg-item" style="background-image: url('https://images.unsplash.com/photo-1501854140801-50d01674aa3e?q=80&w=1350');"></div>
+        <div class="bg-item" style="background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1350');"></div>
+    </div>
+
+    <div class="particle-system">
+        <div class="snow">.</div><div class="snow">.</div><div class="snow">.</div><div class="snow">.</div>
+    </div>
+
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2 class="pre-title">Untuk Teman Hebatku,</h2>
+            <h1 class="main-title">Alifah Nuraini</h1>
+            <div class="gold-divider"></div>
+            <p class="hero-tagline">"Hargai dirimu sendiri, karena kamu berhak mendapatkan yang jauh lebih baik."</p>
+        </div>
+    </header>
+
+    <section class="surprise-section">
+        <div class="btn-container">
+            <button class="btn-support" onclick="triggerSurprise('m1', 1)">🌿 Tentang Sabar</button>
+            <button class="btn-support" onclick="triggerSurprise('m2', 2)">✨ Kekuatan Hati</button>
+            <button class="btn-support" onclick="triggerSurprise('m3', 0)">🕊️ Pesan Teman</button>
+        </div>
+    </section>
+
+    <div id="m1" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m1')">&times;</span><h3 class="ppt-el">Sabar ya, Alifah..</h3><p class="ppt-el">Jangan pernah merasa kurang hanya karena seseorang tidak tahu cara menghargaimu. Biarkan dia pergi, itu artinya tempatnya akan digantikan oleh kebahagiaan yang nyata.</p></div></div>
+    <div id="m2" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m2')">&times;</span><h3 class="ppt-el">Kamu Berharga</h3><p class="ppt-el">Dunia Alifah tidak berhenti di sini. Kamu punya senyum yang indah, masa depan yang cerah, dan hati yang kuat. Jangan biarkan bayang-bayang orang lain meredupkan sinarmu.</p></div></div>
+    <div id="m3" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m3')">&times;</span><h3 class="ppt-el">Aku Di Sini</h3><p class="ppt-el">Alifah, jangan sungkan untuk berbagi cerita. Kita hadapi semuanya pelan-pelan. Hari esok pasti akan jauh lebih baik dari hari ini. Semangat ya!</p></div></div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        let player;
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('yt-player', {
+                height: '0', width: '0',
+                videoId: 'qfilsxcOO_U', // ID Lagu .Feast - Nina
+                playerVars: { 
+                    'autoplay': 0, 
+                    'loop': 1, 
+                    'playlist': 'qfilsxcOO_U' 
+                },
+                events: { 'onReady': onPlayerReady }
+            });
+        }
+        function onPlayerReady(event) {
+            console.log("Musik Nina siap.");
+        }
+        function startEverything() {
+            document.getElementById('overlay-start').style.display = 'none';
+            if(player) { 
+                player.playVideo(); 
+                player.setVolume(100); 
+            }
+            document.getElementById('clickSound').play();
+        }
+        let currentBg = 0;
+        const bgs = document.querySelectorAll('.bg-item');
+        function triggerSurprise(modalId, bgIndex) {
+            document.getElementById('clickSound').currentTime = 0;
+            document.getElementById('clickSound').play();
+            bgs[currentBg].classList.remove('active');
+            currentBg = bgIndex;
+            bgs[currentBg].classList.add('active');
+            document.getElementById(modalId).style.display = "flex";
+        }
+        function closeModal(id) { document.getElementById(id).style.display = "none"; }
+    </script>
+</body>
+</html>
